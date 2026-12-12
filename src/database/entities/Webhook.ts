@@ -1,10 +1,13 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildEvent } from "./GuildEvent.js";
 import { Guild } from "./Guild.js";
 

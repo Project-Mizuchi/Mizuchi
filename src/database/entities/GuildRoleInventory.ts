@@ -1,9 +1,12 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildRole } from "./GuildRole.js";
 import { UserGuild } from "./UserGuild.js";
 
@@ -12,12 +15,12 @@ import { UserGuild } from "./UserGuild.js";
 @Index(
   "guild_role_inventory_granted_by_guild_role_id_IDX",
   ["grantedByGuildRoleId"],
-  {}
+  {},
 )
 @Index(
   "guild_role_inventory_granted_by_user_guild_id_IDX",
   ["grantedByUserGuildId"],
-  {}
+  {},
 )
 @Entity("guild_role_inventory", { schema: "Tavare" })
 export class GuildRoleInventory {

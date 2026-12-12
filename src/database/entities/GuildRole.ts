@@ -1,10 +1,13 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildEventRoleMap } from "./GuildEventRoleMap.js";
 import { GuildRoleInventory } from "./GuildRoleInventory.js";
 import { UserGuildRole } from "./UserGuildRole.js";
@@ -51,19 +54,19 @@ export class GuildRole {
 
   @OneToMany(
     () => GuildEventRoleMap,
-    (guildEventRoleMap) => guildEventRoleMap.guildRole
+    (guildEventRoleMap) => guildEventRoleMap.guildRole,
   )
   guildEventRoleMaps: Relation<GuildEventRoleMap[]>;
 
   @OneToMany(
     () => GuildRoleInventory,
-    (guildRoleInventory) => guildRoleInventory.grantedGuildRole
+    (guildRoleInventory) => guildRoleInventory.grantedGuildRole,
   )
   guildRoleInventories: Relation<GuildRoleInventory[]>;
 
   @OneToMany(
     () => GuildRoleInventory,
-    (guildRoleInventory) => guildRoleInventory.grantedByGuildRole
+    (guildRoleInventory) => guildRoleInventory.grantedByGuildRole,
   )
   guildRoleInventories2: Relation<GuildRoleInventory[]>;
 

@@ -1,4 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from "typeorm";
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildCurrency } from "./GuildCurrency.js";
 import { GuildEvent } from "./GuildEvent.js";
 import { UserEvent } from "./UserEvent.js";

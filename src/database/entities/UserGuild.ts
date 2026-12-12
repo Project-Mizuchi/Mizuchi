@@ -1,10 +1,13 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { Guild } from "./Guild.js";
 import { Users } from "./Users.js";
 import { GuildRoleInventory } from "./GuildRoleInventory.js";
@@ -45,7 +48,7 @@ export class UserGuild {
 
   @OneToMany(
     () => GuildRoleInventory,
-    (guildRoleInventory) => guildRoleInventory.grantedByUserGuild
+    (guildRoleInventory) => guildRoleInventory.grantedByUserGuild,
   )
   guildRoleInventories: Relation<GuildRoleInventory[]>;
 }

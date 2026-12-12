@@ -1,9 +1,12 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   OneToMany,
   OneToOne,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { UserGuild } from "./UserGuild.js";
 import { Transaction } from "./Transaction.js";
 import { UserEvent } from "./UserEvent.js";

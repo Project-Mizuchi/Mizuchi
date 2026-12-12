@@ -7,7 +7,7 @@ export class BotClient {
 
   public constructor(token: string, ownerId: string) {
     this.token = token;
-        this.client = new AugurClient(
+    this.client = new AugurClient(
       {
         token,
         ownerId,

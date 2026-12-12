@@ -1,9 +1,12 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { EventRoleTemplate } from "./EventRoleTemplate.js";
 import { GuildEvent } from "./GuildEvent.js";
 import { GuildRole } from "./GuildRole.js";
@@ -31,7 +34,7 @@ export class GuildEventRoleMap {
   @ManyToOne(
     () => EventRoleTemplate,
     (eventRoleTemplate) => eventRoleTemplate.guildEventRoleMaps,
-    { onDelete: "RESTRICT", onUpdate: "CASCADE" }
+    { onDelete: "RESTRICT", onUpdate: "CASCADE" },
   )
   @JoinColumn([{ name: "template_id", referencedColumnName: "id" }])
   template: Relation<EventRoleTemplate>;

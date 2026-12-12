@@ -1,4 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from "typeorm";
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildEventRoleMap } from "./GuildEventRoleMap.js";
 
 @Entity("event_role_template", { schema: "Tavare" })
@@ -32,7 +38,7 @@ export class EventRoleTemplate {
 
   @OneToMany(
     () => GuildEventRoleMap,
-    (guildEventRoleMap) => guildEventRoleMap.template
+    (guildEventRoleMap) => guildEventRoleMap.template,
   )
   guildEventRoleMaps: Relation<GuildEventRoleMap[]>;
 }
