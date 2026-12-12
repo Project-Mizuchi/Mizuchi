@@ -1,10 +1,13 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { Currency } from "./Currency.js";
 import { Event } from "./Event.js";
 import { Guild } from "./Guild.js";
@@ -64,7 +67,7 @@ export class GuildCurrency {
 
   @OneToMany(
     () => GuildCurrencyEmoji,
-    (guildCurrencyEmoji) => guildCurrencyEmoji.guildCurrency
+    (guildCurrencyEmoji) => guildCurrencyEmoji.guildCurrency,
   )
   guildCurrencyEmojis: Relation<GuildCurrencyEmoji[]>;
 }

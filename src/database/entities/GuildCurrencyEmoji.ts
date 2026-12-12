@@ -1,9 +1,12 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildCurrency } from "./GuildCurrency.js";
 
 @Index("guild_currency_emoji_guild_currency_FK", ["guildCurrencyId"], {})
@@ -27,7 +30,7 @@ export class GuildCurrencyEmoji {
   @ManyToOne(
     () => GuildCurrency,
     (guildCurrency) => guildCurrency.guildCurrencyEmojis,
-    { onDelete: "CASCADE", onUpdate: "CASCADE" }
+    { onDelete: "CASCADE", onUpdate: "CASCADE" },
   )
   @JoinColumn([{ name: "guild_currency_id", referencedColumnName: "id" }])
   guildCurrency: Relation<GuildCurrency>;

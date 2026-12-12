@@ -1,4 +1,5 @@
-import { SlashCommandBuilder, type ChatInputCommandInteraction } from "discord.js";
+import { type GuildInteraction } from "augurbot-ts";
+import { SlashCommandBuilder } from "discord.js";
 import { AppDataSource } from "../database/dataSource.js";
 import { Author } from "../database/entities/Author.js";
 
@@ -6,7 +7,9 @@ export const data = new SlashCommandBuilder()
   .setName("authorlist")
   .setDescription("Lists all authors from the database");
 
-export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
+export const execute = async (
+  interaction: GuildInteraction<"CommandSlash">,
+) => {
   await interaction.deferReply();
 
   try {
@@ -25,6 +28,8 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
     await interaction.editReply(`**Authors:**\n${authorNames}`);
   } catch (error) {
     console.error("Error fetching authors:", error);
-    await interaction.editReply("An error occurred while fetching the author list.");
+    await interaction.editReply(
+      "An error occurred while fetching the author list.",
+    );
   }
-}
+};

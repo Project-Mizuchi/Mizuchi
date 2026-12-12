@@ -1,8 +1,11 @@
-import { Column,
+import {
+  Column,
   Entity,
   Index,
   OneToMany,
-  PrimaryGeneratedColumn, type Relation } from "typeorm";
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { GuildCurrency } from "./GuildCurrency.js";
 import { Transaction } from "./Transaction.js";
 
